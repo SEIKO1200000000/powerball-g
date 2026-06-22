@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Powerball Quick Pick</title>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="パワボ予想">
+    <link rel="apple-touch-icon" href="https://via.placeholder.com/192/ff4d4d/ffffff?text=PB">
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            text-align: center;
+            max-width: 350px;
+            width: 85%;
+        }
+        h1 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+        .balls-container {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+        .ball {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: inset -3px -3px 5px rgba(0,0,0,0.15), 2px 2px 5px rgba(0,0,0,0.05);
+        }
+        .white-ball {
+            background: radial-gradient(circle at 30% 30%, #ffffff, #f0f0f0);
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        .powerball {
+            background: radial-gradient(circle at 30% 30%, #ff4d4d, #cc0000);
+            color: white;
+        }
+        .placeholder {
+            border: 2px dashed #ccc;
+            width: 100%;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #aaa;
+            font-size: 14px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button:active {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🇺🇸 Powerball Quick Pick</h1>
+    <div class="balls-container" id="ballsBox">
+        <div class="placeholder">ボタンを押して数字を生成</div>
+    </div>
+    <button onclick="generateNumbers()">数字をランダム生成</button>
+</div>
+
+<script>
+function generateNumbers() {
+    const ballsBox = document.getElementById('ballsBox');
+    ballsBox.innerHTML = '';
+
+    const whiteBalls = [];
+    while(whiteBalls.length < 5) {
+        const num = Math.floor(Math.random() * 69) + 1;
+        if(!whiteBalls.includes(num)) {
+            whiteBalls.push(num);
+        }
+    }
+    whiteBalls.sort((a, b) => a - b);
+    const powerballNum = Math.floor(Math.random() * 26) + 1;
+
+    whiteBalls.forEach(num => {
+        const ball = document.createElement('div');
+        ball.className = 'ball white-ball';
+        ball.innerText = num;
+        ballsBox.appendChild(ball);
+    });
+
+    const pBall = document.createElement('div');
+    pBall.className = 'ball powerball';
+    pBall.innerText = powerballNum;
+    ballsBox.appendChild(pBall);
+}
+</script>
+
+</body>
+</html>
